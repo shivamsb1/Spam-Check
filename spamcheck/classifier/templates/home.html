@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>Is this message spam?</h1><p class="lead">Paste an SMS or email. It is checked on the server and not saved.</p>
+<form method="post" class="panel">{% csrf_token %}{% if error %}<p class="errorlist">{{ error }}</p>{% endif %}
+<textarea name="message" rows="9" maxlength="20000" required aria-label="Message" placeholder="Paste the message here">{{ text }}</textarea>
+<button><i data-lucide="search-check"></i>Check message</button></form>
+{% if result %}
+{% if result.label == "unknown" %}<div class="panel"><h2>Not enough to judge</h2><p>None of these words appear in the training data.</p></div>
+{% else %}<div class="panel verdict {% if result.label == 'spam' %}spam{% else %}ham{% endif %}" role="status">
+<h2><i data-lucide="{% if result.label == 'spam' %}shield-alert{% else %}shield-check{% endif %}"></i>{% if result.label == "spam" %}Likely spam{% else %}Likely not spam{% endif %}</h2>
+<p>Spam score: {{ result.spam_probability }}%</p><meter class="wide" min="0" max="100" value="{{ result.spam_probability }}"></meter>
+{% if result.signals %}<p>Terms pushing towards spam: {{ result.signals|join:", " }}</p>{% endif %}
+<p class="lead">This is a model estimate. Do not open links or share codes just because a message passes.</p></div>{% endif %}
+{% endif %}{% endblock %}

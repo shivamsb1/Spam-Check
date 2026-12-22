@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h1>Model accuracy</h1>
+{% if error %}<p class="errorlist">{{ error }}</p>{% else %}
+<p class="lead">Trained on {{ m.train }} SMS messages and tested on {{ m.test }} unseen ones.</p>
+<dl class="stats"><div><dt>Accuracy</dt><dd>{{ m.accuracy }}%</dd></div>
+<div><dt>Spam precision</dt><dd>{{ m.precision }}%</dd></div><div><dt>Spam recall</dt><dd>{{ m.recall }}%</dd></div></dl>
+<div class="panel"><table><tr><th></th><th>Predicted not spam</th><th>Predicted spam</th></tr>
+<tr><th>Actually not spam</th><td>{{ m.tn }}</td><td>{{ m.fp }}</td></tr>
+<tr><th>Actually spam</th><td>{{ m.fn }}</td><td>{{ m.tp }}</td></tr></table></div>{% endif %}{% endblock %}
